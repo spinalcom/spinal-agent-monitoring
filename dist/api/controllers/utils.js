@@ -65,7 +65,7 @@ function _formatPm2ProcessMetrics(pm2Process) {
 }
 function _getBosData(info) {
     // const bosName = info.hubData?.bosName || getBosNameFromPath(info.cwd);
-    const bosName = info.hubData?.bosName || info.hubData?.name || formatUrl(info.hubData);
+    const bosName = info.hubData?.bosName || info.hubData?.name || (info.hubData ? formatUrl(info.hubData) : "");
     return {
         bosName,
         ...(info.hubData || {}),
