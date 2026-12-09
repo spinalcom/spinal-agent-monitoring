@@ -12,7 +12,7 @@ const lodash_1 = __importDefault(require("lodash"));
 const spinal_core_connectorjs_1 = require("spinal-core-connectorjs");
 const dotenv_1 = require("dotenv");
 const path_1 = __importDefault(require("path"));
-(0, dotenv_1.configDotenv)({ path: path_1.default.resolve(__dirname, "../.env") });
+(0, dotenv_1.configDotenv)({ path: path_1.default.resolve(__dirname, "../.env"), quiet: true });
 function connectToSpinalhub() {
     const protocol = process.env.SPINALHUB_PROTOCOL; // user id
     const user = process.env.SPINAL_USER_ID; // user id

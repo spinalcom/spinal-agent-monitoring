@@ -1,3 +1,4 @@
+/// <reference types="node" preserve="true" />
 import { ProcessDescription } from "pm2";
 import { ActionResponse, Pm2ProcessResponse } from "../interfaces/IResponses";
 import pm2 from "pm2";

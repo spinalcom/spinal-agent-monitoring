@@ -11,7 +11,7 @@ import { SpinalCommand } from "./lib";
 
 import { configDotenv } from "dotenv";
 import path from "path";
-configDotenv({ path: path.resolve(__dirname, "../.env") });
+configDotenv({ path: path.resolve(__dirname, "../.env"), quiet: true });
 
 type RuntimeServices = {
 	spinalhubService: SpinalhubService;
