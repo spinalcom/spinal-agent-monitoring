@@ -1,3 +1,4 @@
+/// <reference types="node" preserve="true" />
 import { ProcessDescription } from "pm2";
 import { ActionResponse, Pm2ProcessResponse } from "../interfaces/IResponses";
 import { Path as SpinalPath } from "spinal-core-connectorjs";

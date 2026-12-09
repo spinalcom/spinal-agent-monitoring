@@ -13,7 +13,12 @@ export async function runExpressServer(port?: number | string): Promise<{ app: e
 	const app = express();
 
 	await UserService.getInstance().initialize();
+	app.set("query parser", "extended"); // Express 5 default is "simple": keep nested query objects as in Express 4
 	app.use(express.json());
+	app.use((req: Request, _res: Response, next: NextFunction) => {
+		if (req.body === undefined) req.body = {}; // Express 5 leaves req.body undefined when there is no body
+		next();
+	});
 	app.use(morgan("dev")); // Add morgan middleware for logging
 	app.use(SpinalApiMiddleware.checkMonitoringToken);
 
@@ -22,6 +27,11 @@ export async function runExpressServer(port?: number | string): Promise<{ app: e
 	RegisterRoutes(app);
 
 	app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+		if (res.headersSent) {
+			console.error(err);
+			return;
+		}
+
 		if (err instanceof ValidateError) {
 			res.status(HTTP_RESPONSES.BAD_REQUEST.code).json({
 				message: "Validation Failed",

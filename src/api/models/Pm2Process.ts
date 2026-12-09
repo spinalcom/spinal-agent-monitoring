@@ -1,3 +1,4 @@
+/// <reference types="node" preserve="true" />
 import { ProcessDescription } from "pm2";
 import { Model, Path as SpinalPath, spinalCore } from "spinal-core-connectorjs";
 import { getHeapInfo, uploadFileNewData, waitUntil } from "../../utils/pm2Utils";

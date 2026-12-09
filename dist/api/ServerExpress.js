@@ -16,12 +16,22 @@ const SpinalApiMiddleware_1 = __importDefault(require("./middleware/SpinalApiMid
 async function runExpressServer(port) {
     const app = (0, express_1.default)();
     await UserService_1.default.getInstance().initialize();
+    app.set("query parser", "extended"); // Express 5 default is "simple": keep nested query objects as in Express 4
     app.use(express_1.default.json());
+    app.use((req, _res, next) => {
+        if (req.body === undefined)
+            req.body = {}; // Express 5 leaves req.body undefined when there is no body
+        next();
+    });
     app.use((0, morgan_1.default)("dev")); // Add morgan middleware for logging
     app.use(SpinalApiMiddleware_1.default.checkMonitoringToken);
     (0, swagger_1.InitSwagger)(app);
     (0, routes_1.RegisterRoutes)(app);
     app.use((err, _req, res, next) => {
+        if (res.headersSent) {
+            console.error(err);
+            return;
+        }
         if (err instanceof tsoa_1.ValidateError) {
             res.status(HTTP_RESPONSE_1.HTTP_RESPONSES.BAD_REQUEST.code).json({
                 message: "Validation Failed",

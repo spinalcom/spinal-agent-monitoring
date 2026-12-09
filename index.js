@@ -22,5 +22,5 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 const dotenv = require("dotenv");
-dotenv.config();
+dotenv.config({ quiet: true });
 require("./dist/index");

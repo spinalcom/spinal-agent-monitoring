@@ -1,3 +1,4 @@
+/// <reference types="node" preserve="true" />
 import { ProcessDescription } from "pm2";
 import { Model } from "spinal-core-connectorjs";
 declare class SpinalPm2Process extends Model {
