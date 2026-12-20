@@ -15,7 +15,7 @@
   "author": "",
   "license": "ISC",
   "engines": {
-    "node": ">=24"
+    "node": ">=22.12"
   },
   "dependencies": {
     "@tsoa/runtime": "^6.6.0",
